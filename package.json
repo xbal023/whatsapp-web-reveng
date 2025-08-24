@@ -8,6 +8,7 @@
     "start": "npm run dev",
     "__run_in_docker": "concurrently \"node index.js\" \"python backend/whatsapp_web_backend.py\" ",
     "dev": "concurrently --kill-others \"./node_modules/.bin/nodemon index.js -i client -e js\" \"./node_modules/.bin/nodemon --exec python ./backend/whatsapp_web_backend.py -i client -e py\" \"sass --watch client/css/main.scss:client/css/main.css\"",
+    "dev:linux": "concurrently -k -n api,py,sass -c yellow,magenta,cyan \"nodemon -i client -e js index.js\" \"nodemon -w backend -e py --exec 'python -m backend.whatsapp_web_backend'\" \"npx sass --watch client/css/main.scss:client/css/main.css\"",
     "win": "concurrently --kill-others \"node_modules\\.bin\\nodemon index.js -i client -e js\" \"node_modules\\.bin\\nodemon --exec python ./backend/whatsapp_web_backend.py -i client -e py\" \"sass --watch client/css/main.scss:client/css/main.css\""
   },
   "author": "sigalor",
